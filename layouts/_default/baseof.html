@@ -20,6 +20,9 @@
 <script defer src="{{ .Site.BaseURL }}katex/katex.min.js"></script>
 <script defer src="{{ .Site.BaseURL }}katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body)"></script>
 {{- end }}
+{{- if .Params.mermaid }}
+<script defer src="https://unpkg.com/mermaid@8.4.0/dist/mermaid.min.js"></script>
+{{ end }}
 
 <header class="hover">
   <h1 class="{{ if gt (len .Site.Menus) 1 }}full{{ end }}"><a href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a></h1>
