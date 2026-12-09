@@ -1,0 +1,11 @@
+{{- $posts := slice }}
+{{- range where .RegularPages "Type" "in" .MainSections }}
+  {{- $date := "" }}
+  {{- with .Date }}{{ $date = .Format "2006-01-02" }}{{ end }}
+  {{- /* The upstream search dialog inserts these fields into HTML. */ -}}
+  {{- $posts = $posts | append (dict
+    "title" (htmlEscape .Title) "categories" .Params.categories "tags" .Params.tags
+    "url" (htmlEscape (replace .RelPermalink "'" "%27")) "date" $date
+    "content" (htmlEscape (trim (.Plain | replaceRE "\\s+" " ") " "))) }}
+{{- end }}
+{{- return (resources.FromString (printf "search.%s.json" .Language.Lang) ($posts | jsonify)) }}

@@ -1,0 +1,16 @@
+{{- $page := . }}
+{{- $title := cond .IsHome "Posts" .Title }}
+{{- $hero := .Params.hero }}
+{{- if and (or .IsHome (eq .Layout "archive")) (not $hero) }}{{ $hero = "library.svg" }}{{ end }}
+{{- with $hero }}
+<header class="hero">
+  <div><h1>{{ $title }}</h1>{{ with $page.Description }}<p>{{ . }}</p>{{ end }}</div>
+  <img src="{{ strings.TrimPrefix "/" . | relURL }}" width="300" alt="">
+</header>
+<hr>
+{{- else }}
+<header>
+  <h1><a href="{{ .RelPermalink }}">{{ $title }}</a></h1>
+  {{- if .IsPage }}{{ partial "date.html" . }}{{ end }}
+</header>
+{{- end }}

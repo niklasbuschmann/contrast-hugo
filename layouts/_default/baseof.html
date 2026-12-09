@@ -1,49 +1,66 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode | default "en" }}">
-<title>{{ if .Title }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+<html lang="{{ if ge hugo.Version "0.158.0" }}{{ site.Language.Locale }}{{ else }}{{ site.Language.LanguageCode }}{{ end }}">
+<head>
 <meta charset="utf-8">
+<title>{{ if and .Title (not .IsHome) }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
 {{ hugo.Generator }}
-{{- if or .Description .Site.Params.description }}
-<meta name="description" content="{{ .Description | default .Site.Params.description }}">
+{{- with .Description | default site.Params.description }}
+<meta name="description" content="{{ . }}">
 {{- end }}
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="{{ .Site.BaseURL }}css/index.css">
-<link rel="stylesheet" href="{{ .Site.BaseURL }}PT-Sans/index.css">
+{{- $style := "index" }}
+{{- if site.Params.show_minimal }}{{ $style = "minimal" }}{{ else if site.Params.show_frame }}{{ $style = "frame" }}{{ end }}
+<link rel="stylesheet" href="{{ printf "css/%s.css" $style | relURL }}">
+<link rel="stylesheet" href="{{ "PT-Sans/index.css" | relURL }}">
 <link rel="canonical" href="{{ .Permalink }}">
-<link rel="alternate" type="application/rss+xml" href="{{ with .OutputFormats.Get "RSS" }}{{ .RelPermalink }}{{ end }}" title="{{ .Site.Title }}">
-{{ if .Page.Store.Get "hasMath" }}
-<link rel="stylesheet" href="{{ .Site.BaseURL }}katex/katex.min.css">
+{{- with (.OutputFormats.Get "RSS") | default (site.Home.OutputFormats.Get "RSS") }}
+<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
 {{- end }}
-{{- if or .Params.math .Site.Params.math }}
-<link rel="stylesheet" href="{{ .Site.BaseURL }}katex/katex.min.css">
-<script defer src="{{ .Site.BaseURL }}katex/katex.min.js"></script>
-<script defer src="{{ .Site.BaseURL }}katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body)"></script>
+{{- $clientMath := or .Params.math site.Params.math }}
+{{- /* Render the page before checking the math render hook's flag. */ -}}
+{{- $content := .Content }}
+{{- if or $clientMath (.Store.Get "hasMath") (and (not .IsPage) site.Params.excerpts) }}
+<link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
 {{- end }}
-
+{{- if $clientMath }}
+<script defer src="{{ "katex/katex.min.js" | relURL }}"></script>
+<script defer src="{{ "katex/contrib/auto-render.min.js" | relURL }}" onload="renderMathInElement(document.body)"></script>
+{{- end }}
+<script type="module" src="{{ "utils.js" | relURL }}"></script>
+</head>
+<body>
 <header class="hover">
-  <h1 class="{{ if gt (len .Site.Menus) 1 }}full{{ end }}"><a href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a></h1>
-  {{ $data := dict }}
-  {{ with resources.Get "fontawesome/icons.json" }}
-    {{ with . | transform.Unmarshal }}
-      {{ $data = . }}
-    {{ end }}
-  {{ end }}
-  {{ range $menu, $items := .Site.Menus }}
-    <nav>
-    {{ range $items }}
-      {{ if and .Identifier (index $data .Identifier) }}
-        {{ $icon := index $data .Identifier }}
-        {{ $svg := $icon.svg.solid | default $icon.svg.regular | default $icon.svg.brands }}
-        <a href="{{ .URL }}" aria-label="{{ .Name }}">{{ safeHTML $svg.raw }}</a>
-      {{ else }}
-        <a href="{{ .URL }}">{{ .Name }}</a>
-      {{ end }}
-    {{ end }}
-    </nav>
-  {{ end }}
+  {{- $navigation := slice }}
+  {{- range $name, $entries := site.Menus }}
+    {{- if not (in (slice "footer" "social") $name) }}
+      {{- $navigation = $navigation | append (slice $entries) }}
+    {{- end }}
+  {{- end }}
+  <h1{{ if $navigation }} class="full"{{ end }}><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a></h1>
+  {{- range $navigation }}
+  <nav>{{ partial "menu.html" . }}</nav>
+  {{- end }}
+  <nav>
+    {{- with site.Menus.social }}{{ partial "menu.html" . }}{{ end }}
+    <a href="javascript:toggle()" aria-label="Toggle color scheme"></a>
+    <a href="javascript:search()" aria-label="Search posts"></a>
+  </nav>
 </header>
+{{- $search := partialCached "search-index.html" site site.Home.Permalink }}
+<dialog data-search-url="{{ $search.RelPermalink }}" aria-label="Search posts">
+  <main class="search">
+    <header><svg aria-hidden="true" width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><input class="search" type="search" aria-label="Search posts" placeholder="Search" autofocus></header>
+    <div aria-label="Search results"></div>
+  </main>
+</dialog>
 
-{{- block "main" . }}{{- end }}
-
+{{ block "main" . }}{{ end }}
+{{- with site.Menus.footer }}
+<footer class="hover">
+  <div>{{ site.Params.description }}</div>
+  <nav>{{ partial "menu.html" . }}</nav>
+</footer>
+{{- end }}
+</body>
 </html>

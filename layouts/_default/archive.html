@@ -1,0 +1,3 @@
+{{ define "main" }}
+{{ partial "archive.html" (dict "page" . "pages" (where site.RegularPages "Type" "in" site.MainSections)) }}
+{{ end }}

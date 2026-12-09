@@ -1,4 +1,4 @@
-Adaption of the of [contrast](https://github.com/niklasbuschmann/contrast) Jekyll theme.
+Hugo port of the [contrast](https://github.com/niklasbuschmann/contrast) Jekyll theme.
 
 ## Installation
 
@@ -19,7 +19,10 @@ An example `hugo.yaml` could look like this:
 theme: "contrast-hugo"
 
 params:
-  excerpts: false
+  excerpts: false       # show the archive, or true for post summaries
+  show_frame: false     # enable a frame on wide screens
+  show_minimal: false   # use the minimal header and footer
+  date_format: "January 02, 2006"
 
 menu:
   main:
@@ -30,4 +33,21 @@ menu:
   - {name: "Github", url: "https://github.com/", identifier: "github", weight: 4}
   - {name: "Subscribe", url: "/index.xml", identifier: "rss", weight: 5}
 
+```
+
+The header includes a color-scheme toggle and a search dialog. Search covers titles,
+content, tags, and categories from the same main sections as the home page.
+Set `params.mainSections` to select the post sections explicitly.
+
+Set `hero` in a page's front matter to display an illustration alongside its
+title and description. The theme includes `about.svg` and `library.svg`.
+
+For a separate archive with an excerpt-based home page, create `content/archive.md`:
+
+```yaml
+---
+title: Archive
+layout: archive
+description: A complete list of all blog articles.
+---
 ```
