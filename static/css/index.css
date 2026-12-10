@@ -45,14 +45,6 @@ body > header {
   }
 }
 
-header a, footer a {
-  display: inline-block;
-}
-
-footer a {
-  margin: .75em 0;
-}
-
 article, main {
   flex-grow: 1;
 
@@ -88,6 +80,10 @@ a {
 
   body > header &:hover, body > footer &:hover {
     box-shadow: 0 2px;
+  }
+
+  footer & {
+    margin: .5em 0;
   }
 }
 
@@ -242,14 +238,16 @@ header.hero, .archive header {
 }
 
 .button a {
-  background: #46f;
-  color: #fff;
-  padding: .3em 1em;
+  display: inline-block;
+  font-size: 1.1em;
   font-weight: inherit;
-  border-radius: 5px;
+  background: #57f;
+  color: #fff;
+  padding: .2em .8em;
+  border-radius: 6px;
 
   &:hover {
-    background: light-dark(#34384b, #34384b);
+    background: #3f435a;
     text-decoration: none;
   }
 }
