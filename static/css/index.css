@@ -141,7 +141,7 @@ thead, tr:hover {
 }
 
 pre {
-  font-size: .9em;
+  font-size: .85em;
   background: light-dark(#3f435a, #323648);
   color: #fff;
   border-radius: 5px;
