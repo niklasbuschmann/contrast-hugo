@@ -1,9 +1,14 @@
 {{- $tex := .Inner -}}
+{{- $display := eq .Type "block" -}}
 {{- /* Goldmark includes Markdown quote markers from multiline display math. */ -}}
-{{- if and (eq .Type "block") (findRE `\n>[ \t]*$` $tex) -}}
+{{- if and $display (findRE `\n>[ \t]*$` $tex) -}}
   {{- $tex = replaceRE `(?m)^> ?` "" $tex -}}
 {{- end -}}
-{{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") -}}
+{{- $opts := dict "output" "htmlAndMathml" "displayMode" $display -}}
+{{- /* KaTeX suppresses explicit display line breaks in strict mode. */ -}}
+{{- if and $display (or (in $tex `\\`) (in $tex `\newline`)) -}}
+  {{- $opts = merge $opts (dict "strict" "ignore") -}}
+{{- end -}}
 {{- with try (transform.ToMath $tex $opts) -}}
   {{- with .Err -}}
     {{- errorf "%s: %s" $.Position . -}}

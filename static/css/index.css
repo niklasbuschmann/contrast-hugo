@@ -333,6 +333,11 @@ header.hero, .archive header {
   overflow: auto hidden;
 }
 
+/* Older versions of Hugo embed KaTeX with the unprefixed newline class. */
+.katex .katex-html > .newline {
+  display: block;
+}
+
 .rouge-table, .gist {
   pre, tr, td {
     background: inherit !important;

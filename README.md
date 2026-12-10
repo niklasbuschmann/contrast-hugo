@@ -57,3 +57,28 @@ layout: archive
 description: A complete list of all blog articles.
 ---
 ```
+
+## Math
+
+To render LaTeX in Markdown at build time, enable Goldmark passthrough in your
+site's `hugo.yaml`. This preserves backslashes and subscripts in the input.
+
+```yaml
+markup:
+  goldmark:
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block: [['$$', '$$'], ['\[', '\]']]
+          inline: [['\(', '\)']]
+```
+
+Use `\\` between rows in a display equation:
+
+```latex
+$$
+a = b + c \\
+d = e + f
+$$
+```
