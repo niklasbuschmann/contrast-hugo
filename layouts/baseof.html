@@ -2,8 +2,11 @@
 <html lang="{{ site.Language.Locale }}">
 <head>
 <meta charset="utf-8">
-<title>{{ if and .Title (not .IsHome) }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
+<title>{{ if and .Title (or (not .IsHome) (ne .Title site.Title)) }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
 {{ hugo.Generator }}
+{{- with site.Params.author }}
+<meta name="author" content="{{ . }}">
+{{- end }}
 {{- with .Description | default site.Params.description }}
 <meta name="description" content="{{ . }}">
 {{- end }}
@@ -11,23 +14,26 @@
 <meta name="color-scheme" content="light dark">
 {{- $style := "index" }}
 {{- if site.Params.show_minimal }}{{ $style = "minimal" }}{{ else if site.Params.show_frame }}{{ $style = "frame" }}{{ end }}
-<link rel="stylesheet" href="{{ printf "css/%s.css" $style | relURL }}">
-<link rel="stylesheet" href="{{ "PT-Sans/index.css" | relURL }}">
+{{- $assets := site.Params.assetDir | default "" }}
+<link rel="stylesheet" href="{{ path.Join ($assets | default "css") (printf "%s.css" $style) | relURL }}">
+<link rel="stylesheet" href="{{ path.Join $assets "PT-Sans/index.css" | relURL }}">
 <link rel="canonical" href="{{ .Permalink }}">
-{{- with (.OutputFormats.Get "RSS") | default (site.Home.OutputFormats.Get "RSS") }}
-<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+{{- range slice "Atom" "RSS" }}
+{{- with or ($.OutputFormats.Get .) (site.Home.OutputFormats.Get .) }}
+<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+{{- end }}
 {{- end }}
 {{- $clientMath := or .Params.math site.Params.math }}
 {{- /* Render the page before checking the math render hook's flag. */ -}}
 {{- $content := .Content }}
 {{- if or $clientMath (.Store.Get "hasMath") (and (not .IsPage) site.Params.excerpts) }}
-<link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
+<link rel="stylesheet" href="{{ path.Join $assets "katex/katex.min.css" | relURL }}">
 {{- end }}
 {{- if $clientMath }}
-<script defer src="{{ "katex/katex.min.js" | relURL }}"></script>
-<script defer src="{{ "katex/contrib/auto-render.min.js" | relURL }}" onload="renderMathInElement(document.body)"></script>
+<script defer src="{{ path.Join $assets "katex/katex.min.js" | relURL }}"></script>
+<script defer src="{{ path.Join $assets "katex/contrib/auto-render.min.js" | relURL }}" onload="renderMathInElement(document.body)"></script>
 {{- end }}
-<script type="module" src="{{ "utils.js" | relURL }}"></script>
+<script type="module" src="{{ path.Join $assets "utils.js" | relURL }}"></script>
 </head>
 <body>
 <header class="hover">
@@ -42,8 +48,8 @@
   <nav>{{ partial "menu.html" . }}</nav>
   {{- end }}
   <nav>
-    {{- with site.Menus.social }}{{ partial "menu.html" . }}{{ end }}
     <a href="javascript:toggle()" aria-label="Toggle color scheme"></a>
+    {{- with site.Menus.social }}{{ partial "menu.html" . }}{{ end }}
     <a href="javascript:search()" aria-label="Search posts"></a>
   </nav>
 </header>

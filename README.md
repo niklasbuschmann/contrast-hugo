@@ -38,6 +38,12 @@ menus:
 The header includes a color-scheme toggle and a search dialog. Search covers titles,
 content, tags, and categories from the same main sections as the home page.
 Set `params.mainSections` to select the post sections explicitly.
+Set `params.searchIndex` to choose a search filename within each language's publish directory.
+If you mount the theme's stylesheets, fonts, JavaScript, and KaTeX under a common
+URL directory, set `params.assetDir` to that directory.
+
+Menu identifiers select SVGs from Font Awesome Free 5. The theme keeps the SVG
+used by each identifier in `data/contrast_icons.json`. [Font Awesome license](LICENSE-fontawesome.txt)
 
 Set `hero` in a page's front matter to display an illustration alongside its
 title and description. The theme includes `about.svg` and `library.svg`.

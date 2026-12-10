@@ -1,9 +1,7 @@
-{{- $icons := resources.Get "fontawesome/icons.json" | transform.Unmarshal }}
 {{- range . }}
   <a href="{{ .URL }}" aria-label="{{ .Name }}">
-    {{- with index $icons .Identifier -}}
-      {{- $svg := .svg.solid | default .svg.regular | default .svg.brands -}}
-      {{- replace $svg.raw "<svg " `<svg width="1em" height="1em" fill="currentColor" ` | safeHTML -}}
+    {{- with index hugo.Data.contrast_icons .Identifier -}}
+      {{- replace . "<svg " `<svg width="1em" height="1em" fill="currentColor" ` | safeHTML -}}
     {{- else -}}{{ .Name }}{{- end -}}
   </a>
 {{- end }}
