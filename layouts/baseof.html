@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ if ge hugo.Version "0.158.0" }}{{ site.Language.Locale }}{{ else }}{{ site.Language.LanguageCode }}{{ end }}">
+<html lang="{{ site.Language.Locale }}">
 <head>
 <meta charset="utf-8">
 <title>{{ if and .Title (not .IsHome) }}{{ .Title }} | {{ end }}{{ site.Title }}</title>

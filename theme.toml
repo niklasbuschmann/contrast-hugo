@@ -5,7 +5,7 @@ description = "Minimalistic Hugo theme"
 homepage = "https://github.com/niklasbuschmann/contrast-hugo"
 tags = ["blog"]
 features = ["blog"]
-min_version = "0.41"
+min_version = "0.158.0"
 
 [author]
   name = "Niklas Buschmann"

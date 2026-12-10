@@ -24,7 +24,7 @@ params:
   show_minimal: false   # use the minimal header and footer
   date_format: "January 02, 2006"
 
-menu:
+menus:
   main:
   - {name: "Home", url: "/", weight: 1}
   - {name: "About", url: "/about/", weight: 2}
