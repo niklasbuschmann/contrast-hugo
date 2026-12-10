@@ -11,7 +11,6 @@
 <meta name="description" content="{{ . }}">
 {{- end }}
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
 {{- $style := "index" }}
 {{- if site.Params.show_minimal }}{{ $style = "minimal" }}{{ else if site.Params.show_frame }}{{ $style = "frame" }}{{ end }}
 {{- $assets := site.Params.assetDir | default "" }}
