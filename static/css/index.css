@@ -34,6 +34,12 @@ body > header, body > footer {
       font-size: 1.1em;
       vertical-align: sub;
     }
+
+    a svg {
+      width: 1em;
+      height: 1em;
+      fill: currentColor;
+    }
   }
 }
 
@@ -221,7 +227,7 @@ header.hero, .archive header {
   }
 }
 
-.full {
+body > header:has(nav ~ nav) > h1 {
   font-size: 1.6em;
   width: 100%;
   margin: .1em 0 .7em;
@@ -233,7 +239,16 @@ header.hero, .archive header {
   aspect-ratio: 16/9;
 }
 
-.hover nav:has(svg) a:hover {
+body > header button {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+
+.hover nav:has(svg) :is(a, button):hover {
   color: #828796;
   box-shadow: none;
 }
@@ -279,6 +294,7 @@ header.hero, .archive header {
     width: 100%;
     background: inherit;
     font: inherit;
+    font-size: max(1em, 1rem);
     padding: 0 1em;
     border: none;
     border-radius: 6px;
@@ -286,10 +302,17 @@ header.hero, .archive header {
   }
 
   article {
+    position: relative;
     padding: .8em 2em;
     border-bottom: 1px solid rgba(130, 135, 150, 0.2);
     transition: .2s;
     overflow: auto;
+
+    a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
 
     &:last-of-type {
       border-bottom: none;
@@ -309,12 +332,12 @@ header.hero, .archive header {
     font-size: 1.15em;
     line-height: 1.35;
 
-    &:nth-child(1) {
+    &[rel="prev"] {
       text-align: left;
       margin-right: auto;
     }
 
-    &:nth-child(2) {
+    &[rel="next"] {
       text-align: right;
       margin-left: auto;
     }
@@ -333,12 +356,7 @@ header.hero, .archive header {
   overflow: auto hidden;
 }
 
-/* Older versions of Hugo embed KaTeX with the unprefixed newline class. */
-.katex .katex-html > .newline {
-  display: block;
-}
-
-.rouge-table, .gist {
+.gist {
   pre, tr, td {
     background: inherit !important;
     font-size: inherit;

@@ -1,12 +1,15 @@
 {{- $posts := slice }}
-{{- range where .RegularPages "Type" "in" .MainSections }}
+{{- range partialCached "posts.html" . }}
   {{- $date := "" }}
   {{- with .Date }}{{ $date = .Format "2006-01-02" }}{{ end }}
   {{- $posts = $posts | append (dict
-    "title" (partial "search-text.html" .Title) "categories" .Params.categories "tags" .Params.tags
-    "url" (htmlEscape (replace .RelPermalink "'" "%27")) "date" $date
-    "content" (partial "search-text.html" (trim (.Plain | htmlUnescape | replaceRE "\\s+" " ") " "))) }}
+    "title" .Title "categories" .Params.categories "tags" .Params.tags
+    "url" .RelPermalink "date" $date
+    "content" (delimit .PlainWords " " | htmlUnescape)) }}
 {{- end }}
 {{- $path := printf "search.%s.json" .Language.Lang }}
 {{- with .Params.searchIndex }}{{ $path = path.Join $.LanguagePrefix . }}{{ end }}
-{{- return (resources.FromString $path ($posts | jsonify)) }}
+{{- $index := resources.FromString $path ($posts | jsonify) }}
+{{- /* A content-addressed preview URL also updates when an edit is undone. */ -}}
+{{- if hugo.IsServer }}{{ $index = $index | resources.Publish | fingerprint }}{{ end }}
+{{- return $index -}}

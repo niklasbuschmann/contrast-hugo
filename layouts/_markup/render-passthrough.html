@@ -1,19 +1,17 @@
 {{- $tex := .Inner -}}
 {{- $display := eq .Type "block" -}}
-{{- /* Goldmark includes Markdown quote markers from multiline display math. */ -}}
-{{- if and $display (findRE `\n>[ \t]*$` $tex) -}}
-  {{- $tex = replaceRE `(?m)^> ?` "" $tex -}}
-{{- end -}}
-{{- $opts := dict "output" "htmlAndMathml" "displayMode" $display -}}
-{{- /* KaTeX suppresses explicit display line breaks in strict mode. */ -}}
-{{- if and $display (or (in $tex `\\`) (in $tex `\newline`)) -}}
-  {{- $opts = merge $opts (dict "strict" "ignore") -}}
-{{- end -}}
-{{- with try (transform.ToMath $tex $opts) -}}
-  {{- with .Err -}}
-    {{- errorf "%s: %s" $.Position . -}}
-  {{- else -}}
-    {{- .Value -}}
-    {{- $.Page.Store.Set "hasMath" true -}}
+{{- /* Each Markdown blockquote level leaves a > before the closing delimiter. */ -}}
+{{- if $display -}}
+  {{- range findRE `\n(?:[ \t]*>)+[ \t]*\z` $tex 1 -}}
+    {{- range findRE `>` . -}}
+      {{- $tex = replaceRE `(?m)^ {0,3}>[ \t]?` "" $tex -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
+{{- /* KaTeX needs non-strict mode for explicit display line breaks. */ -}}
+{{- $breaks := and $display (or (in $tex `\\`) (in $tex `\newline`)) -}}
+{{- $opts := dict "output" "htmlAndMathml" "displayMode" $display "strict" (cond $breaks "ignore" "error") -}}
+{{- $result := try (transform.ToMath $tex $opts) -}}
+{{- with $result.Err }}{{ errorf "%s: %s" $.Position . }}{{ end -}}
+{{- .Page.Store.Set "hasMath" true -}}
+{{- $result.Value -}}

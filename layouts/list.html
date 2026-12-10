@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- $pages := .Pages }}
-{{- if .IsHome }}{{ $pages = where site.RegularPages "Type" "in" site.MainSections }}{{ end }}
+{{- if .IsHome }}{{ $pages = partialCached "posts.html" site }}{{ end }}
 {{- if site.Params.excerpts }}
 {{- range $pages }}
 <article>

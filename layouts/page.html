@@ -3,13 +3,10 @@
   {{ partial "heading.html" . }}
   {{ .Content }}
 </article>
-{{- $pages := .CurrentSection.Pages.ByWeight }}
-{{- $prev := $pages.Prev . }}
-{{- $next := $pages.Next . }}
-{{- if and (not site.Menus.footer) (or $prev $next) }}
+{{- if and (not site.Menus.footer) (or .PrevInSection .NextInSection) }}
 <footer class="pagination">
-  {{- with $prev }}<a rel="prev" href="{{ .RelPermalink }}"><small>PREVIOUS POST</small>{{ .Title }}</a>{{ end }}
-  {{- with $next }}<a rel="next" href="{{ .RelPermalink }}"><small>NEXT POST</small>{{ .Title }}</a>{{ end }}
+  {{- with .PrevInSection }}<a rel="prev" href="{{ .RelPermalink }}"><small>PREVIOUS POST</small>{{ .Title }}</a>{{ end }}
+  {{- with .NextInSection }}<a rel="next" href="{{ .RelPermalink }}"><small>NEXT POST</small>{{ .Title }}</a>{{ end }}
 </footer>
 {{- end }}
 {{ end }}

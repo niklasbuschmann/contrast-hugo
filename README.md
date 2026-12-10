@@ -1,54 +1,44 @@
-Hugo port of the [contrast](https://github.com/niklasbuschmann/contrast) Jekyll theme.
+# Contrast for Hugo
+
+A minimal blog theme ported from [Contrast for Jekyll](https://github.com/niklasbuschmann/contrast). Requires Hugo 0.166.0 or later.
 
 ## Installation
 
-To install Contrast as your default theme, first install this repository in the `themes/` directory:
+From your Hugo site's Git repository, install the theme as a submodule:
 
-    $ cd themes/
-    $ git clone https://github.com/niklasbuschmann/contrast-hugo.git
+```sh
+git submodule add https://github.com/niklasbuschmann/contrast-hugo.git themes/contrast-hugo
+```
 
-Second, specify `contrast-hugo` as your default theme in the `hugo.yaml` file. Just add the line
+Set `theme: contrast-hugo` in `hugo.yaml`. The default home page lists posts in an archive and uses the unframed stylesheet. To update the theme later, run `git submodule update --remote themes/contrast-hugo` and commit the updated submodule pointer.
 
-    theme: "contrast-hugo"
-
-at the top of the file.
-
-An example `hugo.yaml` could look like this:
+## Configuration
 
 ```yaml
-theme: "contrast-hugo"
-
+theme: contrast-hugo
 params:
-  excerpts: false       # show the archive, or true for post summaries
-  show_frame: false     # enable a frame on wide screens
+  excerpts: false       # true for post summaries on list pages
+  show_frame: false     # add a frame on wide screens
   show_minimal: false   # use the minimal header and footer
   date_format: "January 02, 2006"
 
 menus:
   main:
-  - {name: "Home", url: "/", weight: 1}
-  - {name: "About", url: "/about/", weight: 2}
+    - {name: Home, pageRef: /, weight: 1}
+    - {name: About, pageRef: /about, weight: 2}
   social:
-  - {name: "Mail", url: "mailto:", identifier: "envelope", weight: 3}
-  - {name: "Github", url: "https://github.com/", identifier: "github", weight: 4}
-  - {name: "Subscribe", url: "/index.xml", identifier: "rss", weight: 5}
-
+    - {name: Mail, url: 'mailto:me@example.org', identifier: envelope, weight: 1}
+    - {name: GitHub, url: 'https://github.com/', identifier: github, weight: 2}
+    - {name: Subscribe, url: /index.xml, identifier: rss, weight: 3}
 ```
 
-The header includes a color-scheme toggle and a search dialog. Search covers titles,
-content, tags, and categories from the same main sections as the home page.
-Set `params.mainSections` to select the post sections explicitly.
-Set `params.searchIndex` to choose a search filename within each language's publish directory.
-If you mount the theme's stylesheets, fonts, JavaScript, and KaTeX under a common
-URL directory, set `params.assetDir` to that directory.
+Menu identifiers select SVGs from `data/contrast_icons.json`. Entries without a matching icon display their name. [Font Awesome license](LICENSE-fontawesome.txt)
 
-Menu identifiers select SVGs from Font Awesome Free 5. The theme keeps the SVG
-used by each identifier in `data/contrast_icons.json`. [Font Awesome license](LICENSE-fontawesome.txt)
+The home page, archive, and full-text search use Hugo's main sections. Set `params.mainSections` to choose them explicitly. Search includes titles, body text, tags, and categories. Set `params.searchIndex` for a custom index filename in each language's publish directory. During live preview, the dialog uses a fingerprinted copy so undoing a content edit also restores the matching results.
 
-Set `hero` in a page's front matter to display an illustration alongside its
-title and description. The theme includes `about.svg` and `library.svg`.
+Set `hero` in front matter to display an illustration next to a page's title and description. The theme includes `about.svg` and `library.svg`. If you mount the theme's stylesheets, fonts, JavaScript, and KaTeX together under a custom URL prefix, set `params.assetDir` to that directory.
 
-For a separate archive with an excerpt-based home page, create `content/archive.md`:
+For an excerpt-based home page with a separate archive, enable `params.excerpts` and create `content/archive.md`:
 
 ```yaml
 ---
@@ -58,23 +48,24 @@ description: A complete list of all blog articles.
 ---
 ```
 
-## Math
+## Math and syntax highlighting
 
-To render LaTeX in Markdown at build time, enable Goldmark passthrough in your
-site's `hugo.yaml`. This preserves backslashes and subscripts in the input.
+Hugo renders equations at build time with its embedded KaTeX. Enable Goldmark passthrough in your site's `hugo.yaml`. For code blocks, enable Chroma classes to use Contrast's syntax colors:
 
 ```yaml
 markup:
+  highlight:
+    noClasses: false
   goldmark:
     extensions:
       passthrough:
         enable: true
         delimiters:
-          block: [['$$', '$$'], ['\[', '\]']]
           inline: [['\(', '\)']]
+          block: [['$$', '$$'], ['\[', '\]']]
 ```
 
-Use `\\` between rows in a display equation:
+Write `\(x^2\)` inline, and use `\\` for explicit line breaks in display math:
 
 ```latex
 $$
@@ -82,3 +73,7 @@ a = b + c \\
 d = e + f
 $$
 ```
+
+For inline `$x^2$`, add `['$', '$']` to the inline delimiters and escape currency as `\$5`.
+
+If you used `math: true` for browser rendering, move those equations into Markdown with the configured delimiters. The theme ships the KaTeX 0.18.4 stylesheet and fonts for pre-rendered output. Use `hugo env` to check the embedded version when upgrading Hugo. [KaTeX license](static/katex/LICENSE.txt)

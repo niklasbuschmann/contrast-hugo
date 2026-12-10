@@ -1,7 +1,7 @@
 {{- range . }}
   <a href="{{ .URL }}" aria-label="{{ .Name }}">
     {{- with index hugo.Data.contrast_icons .Identifier -}}
-      {{- replace . "<svg " `<svg width="1em" height="1em" fill="currentColor" ` | safeHTML -}}
+      {{- . | safeHTML -}}
     {{- else -}}{{ .Name }}{{- end -}}
   </a>
 {{- end }}

@@ -1,4 +1,0 @@
-{{- /* Search matches text before inserting it into HTML. Keep ordinary ampersands
-       searchable while protecting literal tags and character references. */ -}}
-{{- $text := replaceRE `&([A-Za-z][A-Za-z0-9]*;|#(?:[0-9]+|[xX][[:xdigit:]]+);?)` "&amp;$1" . -}}
-{{- return (replace $text "<" "&lt;") -}}
