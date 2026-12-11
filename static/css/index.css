@@ -69,9 +69,13 @@ p {
 
 a {
   color: light-dark(#46f, #38f);
-  transition: .25s;
+  transition: .2s ease;
   box-shadow: 0 2px transparent;
-  text-decoration: none;
+  text-decoration: inherit;
+
+  &:hover {
+    box-shadow: 0 2px;
+  }
 
   body > header &, footer &, nav & {
     font-weight: bold;
@@ -79,18 +83,6 @@ a {
 
   header &, footer &, nav &:not(:hover) {
     color: inherit;
-  }
-
-  article &:hover {
-    text-decoration: underline solid;
-  }
-
-  body > header &:hover, body > footer &:hover {
-    box-shadow: 0 2px;
-  }
-
-  footer & {
-    margin: .5em 0;
   }
 }
 
@@ -235,12 +227,6 @@ header.hero, .archive header {
   }
 }
 
-body > header:has(nav ~ nav) > h1 {
-  font-size: 1.6em;
-  width: 100%;
-  margin: .1em 0 .7em;
-}
-
 .video {
   width: 100%;
   height: auto;
@@ -252,12 +238,19 @@ body > header:has(nav ~ nav) > h1 {
   box-shadow: none;
 }
 
+.hover:has(nav + nav) h1 {
+  font-size: 1.6em;
+  width: 100%;
+  margin: .1em 0 .6em;
+}
+
 .button a {
   display: inline-block;
   font-size: 1.1em;
   font-weight: inherit;
   background: #57f;
   color: #fff;
+  margin: .5em 0;
   padding: .2em .8em;
   border-radius: 6px;
 
