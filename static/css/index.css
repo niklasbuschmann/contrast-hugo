@@ -35,7 +35,7 @@ body > header, body > footer {
       vertical-align: sub;
     }
 
-    a svg {
+    svg:not([width]) {
       width: 1em;
       height: 1em;
       fill: currentColor;
@@ -239,16 +239,7 @@ body > header:has(nav ~ nav) > h1 {
   aspect-ratio: 16/9;
 }
 
-body > header button {
-  background: none;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  padding: 0;
-  cursor: pointer;
-}
-
-.hover nav:has(svg) :is(a, button):hover {
+.hover nav:has(svg) a:hover {
   color: #828796;
   box-shadow: none;
 }
@@ -301,18 +292,15 @@ body > header button {
     outline: none;
   }
 
+  time[datetime=""] {
+    display: none;
+  }
+
   article {
-    position: relative;
     padding: .8em 2em;
     border-bottom: 1px solid rgba(130, 135, 150, 0.2);
     transition: .2s;
     overflow: auto;
-
-    a::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-    }
 
     &:last-of-type {
       border-bottom: none;

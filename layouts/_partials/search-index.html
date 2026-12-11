@@ -1,11 +1,11 @@
 {{- $posts := slice }}
 {{- range partialCached "posts.html" . }}
   {{- $date := "" }}
-  {{- with .Date }}{{ $date = .Format "2006-01-02" }}{{ end }}
+  {{- with .Date }}{{ $date = .Format "2006-01-02T15:04:05" }}{{ end }}
   {{- $posts = $posts | append (dict
-    "title" .Title "categories" .Params.categories "tags" .Params.tags
-    "url" .RelPermalink "date" $date
-    "content" (delimit .PlainWords " " | htmlUnescape)) }}
+    "title" (partial "search-text.html" .Title) "categories" .Params.categories "tags" .Params.tags
+    "url" (htmlEscape (replace .RelPermalink "'" "%27")) "date" $date
+    "content" (partial "search-text.html" (delimit .PlainWords " " | htmlUnescape))) }}
 {{- end }}
 {{- $path := printf "search.%s.json" .Language.Lang }}
 {{- with .Params.searchIndex }}{{ $path = path.Join $.LanguagePrefix . }}{{ end }}
