@@ -1,7 +1,7 @@
 body {
   font: calc(0.8rem + 0.2vw)/1.6 "PT Sans", system-ui, sans-serif;
-  background: light-dark(#fff, #212430);
-  color: light-dark(#0d0d12, #fff);
+  background: light-dark(#fff, #242633);
+  color: light-dark(#0f0f15, #fff);
   color-scheme: light dark;
   display: flex;
   flex-direction: column;
@@ -21,7 +21,7 @@ body > header, body > footer {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  background: light-dark(#2c2f3f, #242633);
+  background: light-dark(#2e3042, #262836);
   color: #fff;
 
   nav {
@@ -144,7 +144,7 @@ thead, tr:hover {
 
 pre {
   font-size: .85em;
-  background: light-dark(#3f435a, #323648);
+  background: light-dark(#41435d, #34384b);
   color: #fff;
   border-radius: 5px;
   margin: 1.5em 0;
@@ -171,7 +171,7 @@ iframe {
 
 body > dialog {
   background: transparent;
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(10px);
   position: fixed;
   width: auto;
   height: auto;
@@ -181,10 +181,10 @@ body > dialog {
   padding: 0;
 
   main {
-    background: light-dark(rgba(255, 255, 255, 0.96), rgba(36, 38, 51, 0.96));
+    background: light-dark(rgba(255, 255, 255, 0.96), hsla(230, 18%, 20%, 0.96));
     margin: 3em auto;
     padding: 1em 0;
-    border: 1px solid rgba(130, 135, 150, 0.5);
+    border: 1px solid #fff1;
     border-radius: 10px;
     box-shadow: 0 0 4em #0004;
     overflow: auto;
@@ -255,7 +255,7 @@ header.hero, .archive header {
   border-radius: 6px;
 
   &:hover {
-    background: #3f435a;
+    background: light-dark(#41435d, #41465d);
     text-decoration: none;
   }
 }
