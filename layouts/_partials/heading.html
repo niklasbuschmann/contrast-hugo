@@ -4,7 +4,7 @@
 {{- with $hero }}
 <header class="hero">
   <div><h1>{{ $title }}</h1>{{ with $.Description }}<p>{{ . }}</p>{{ end }}</div>
-  <img src="{{ strings.TrimPrefix "/" . | relURL }}" width="300" alt="">
+  <img src="{{ strings.TrimPrefix "/" . | relURL }}" alt="">
 </header>
 <hr>
 {{- else }}
