@@ -1,6 +1,6 @@
 # Contrast for Hugo
 
-A minimal blog theme ported from [Contrast for Jekyll](https://github.com/niklasbuschmann/contrast). Requires Hugo 0.166.0 or later.
+A minimal blog theme ported from [Contrast for Jekyll](https://github.com/niklasbuschmann/contrast). Requires Hugo 0.166.0 or later, Git, and Go.
 
 ## Installation
 
@@ -32,7 +32,7 @@ menus:
     - {name: Subscribe, url: /index.xml, identifier: rss, weight: 3}
 ```
 
-Menu identifiers select SVGs from `data/contrast_icons.json`. Entries without a matching icon display their name. [Font Awesome license](LICENSE-fontawesome.txt)
+Menu identifiers select Font Awesome Free icons. Hugo downloads the version pinned in the theme’s `hugo.toml` on the first build and caches it for later builds. The theme embeds selected SVGs directly in the HTML. Entries without a matching icon display their name. [Font Awesome license](LICENSE-fontawesome.txt)
 
 RSS feeds include each post’s full HTML, even with `params.excerpts` enabled. The home feed is `/index.xml` by default. Hugo’s `outputFormats.RSS.baseName` and `services.rss.limit` settings still apply.
 
