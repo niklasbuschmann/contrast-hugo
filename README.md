@@ -4,18 +4,38 @@ A minimal blog theme ported from [Contrast for Jekyll](https://github.com/niklas
 
 ## Installation
 
-From your Hugo site's Git repository, install the theme as a submodule:
+Install Contrast with [Hugo Modules](https://gohugo.io/hugo-modules/use-modules/). For a new site, run `hugo new site blog --format yaml` and `cd blog`.
+
+If your site has no `go.mod` file, initialize it from the site root. Replace `example.org/blog` with your site's module path.
 
 ```sh
-git submodule add https://github.com/niklasbuschmann/contrast-hugo.git themes/contrast-hugo
+hugo mod init example.org/blog
 ```
 
-Set `theme: contrast-hugo` in `hugo.yaml`. The default home page lists posts in an archive and uses the unframed stylesheet. To update the theme later, run `git submodule update --remote themes/contrast-hugo` and commit the updated submodule pointer.
+Set the top-level `theme` in `hugo.yaml`.
+
+```yaml
+theme: github.com/niklasbuschmann/contrast-hugo
+```
+
+For `hugo.toml`, use `theme = "github.com/niklasbuschmann/contrast-hugo"` before the first table header.
+
+Run `hugo server` to download Contrast and preview your site.
+
+### Updating Contrast
+
+```sh
+hugo mod get -u github.com/niklasbuschmann/contrast-hugo
+```
+
+After installing or updating, commit `go.mod` and `go.sum` so all builds use the same version.
 
 ## Configuration
 
+By default, the home page lists posts in an archive and uses the unframed stylesheet. The following example uses `hugo.yaml`.
+
 ```yaml
-theme: contrast-hugo
+theme: github.com/niklasbuschmann/contrast-hugo
 params:
   excerpts: false       # true for post summaries on list pages
   show_frame: false     # add a frame on wide screens
