@@ -34,6 +34,8 @@ menus:
 
 Menu identifiers select SVGs from `data/contrast_icons.json`. Entries without a matching icon display their name. [Font Awesome license](LICENSE-fontawesome.txt)
 
+RSS feeds include each post’s full HTML, even with `params.excerpts` enabled. The home feed is `/index.xml` by default. Hugo’s `outputFormats.RSS.baseName` and `services.rss.limit` settings still apply.
+
 The home page, archive, and full-text search use Hugo's main sections. Set `params.mainSections` to choose them explicitly. Search includes titles, body text, tags, and categories. Set `params.searchIndex` for a custom index filename in each language's publish directory. The upstream search script caches the index in `localStorage.posts`.
 
 Set `hero` in front matter to display an illustration next to a page's title and description. The theme includes `about.svg` and `library.svg`. If you mount the theme's stylesheets, fonts, JavaScript, and KaTeX together under a custom URL prefix, set `params.assetDir` to that directory.

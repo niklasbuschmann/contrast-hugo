@@ -1,0 +1,49 @@
+{{- $pages := .Pages -}}
+{{- if .IsHome -}}
+  {{- $pages = site.RegularPages -}}
+{{- else if .IsSection -}}
+  {{- $pages = .RegularPages -}}
+{{- end -}}
+{{- $limit := site.Config.Services.RSS.Limit -}}
+{{- if gt $limit 0 }}{{ $pages = first $limit $pages }}{{ end -}}
+{{- $author := site.Params.author -}}
+{{- $email := "" -}}
+{{- if and (reflect.IsMap $author) $author.email -}}
+  {{- $email = $author.email -}}
+  {{- with $author.name }}{{ $email = printf "%s (%s)" $email . }}{{ end -}}
+{{- end -}}
+{{- $date := "Mon, 02 Jan 2006 15:04:05 -0700" -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ if ne .Title site.Title }}{{ with .Title }}{{ . }} on {{ end }}{{ end }}{{ site.Title }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>Recent content {{ if ne .Title site.Title }}{{ with .Title }}in {{ . }} {{ end }}{{ end }}on {{ site.Title }}</description>
+    <generator>Hugo</generator>
+    <language>{{ site.Language.Locale }}</language>
+    {{ with $email }}<managingEditor>{{ . }}</managingEditor><webMaster>{{ . }}</webMaster>{{ end }}
+    {{ with site.Copyright }}<copyright>{{ . }}</copyright>{{ end }}
+    {{ with $pages }}<lastBuildDate>{{ (index .ByLastmod.Reverse 0).Lastmod.Format $date }}</lastBuildDate>{{ end }}
+    {{ with .OutputFormats.Get "RSS" }}<atom:link href="{{ .Permalink }}" rel="self" type="{{ .MediaType }}"/>{{ end }}
+    {{ range $pages -}}
+    {{- /* Resolve links from the article's URL so they work in feed readers. */ -}}
+    {{- $base := urls.Parse .Permalink -}}
+    {{- $body := string .Content -}}
+    {{- range findRESubmatch ` (href|src|poster)="([^"]+)"` $body -}}
+      {{- $link := (try (urls.Parse (htmlUnescape (index . 2)))).Value -}}
+      {{- if and $link (not $link.IsAbs) -}}
+        {{- $absolute := ($base.ResolveReference $link).String | htmlEscape -}}
+        {{- $body = replace $body (index . 0) (printf ` %s="%s"` (index . 1) $absolute) -}}
+      {{- end -}}
+    {{- end -}}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <guid>{{ .Permalink }}</guid>
+      <pubDate>{{ .PublishDate.Format $date }}</pubDate>
+      {{ with $email }}<author>{{ . }}</author>{{ end }}
+      <description xml:base="{{ .Permalink }}">{{ $body | transform.XMLEscape | safeHTML }}</description>
+    </item>
+    {{ end -}}
+  </channel>
+</rss>

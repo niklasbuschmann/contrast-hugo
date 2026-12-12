@@ -256,7 +256,7 @@ header.hero, .archive header {
 
   &:hover {
     background: light-dark(#41435d, #41465d);
-    text-decoration: none;
+    box-shadow: none;
   }
 }
 
