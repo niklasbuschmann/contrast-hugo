@@ -11,8 +11,8 @@
 <meta name="description" content="{{ . }}">
 {{- end }}
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{- $style := "index" }}
-{{- if site.Params.show_minimal }}{{ $style = "minimal" }}{{ else if site.Params.show_frame }}{{ $style = "frame" }}{{ end }}
+{{- $style := "frame" }}
+{{- if site.Params.show_minimal }}{{ $style = "minimal" }}{{ else if eq site.Params.show_frame false }}{{ $style = "index" }}{{ end }}
 {{- $assets := site.Params.assetDir | default "" }}
 <link rel="stylesheet" href="{{ path.Join ($assets | default "css") (printf "%s.css" $style) | relURL }}">
 <link rel="stylesheet" href="{{ path.Join $assets "PT-Sans/index.css" | relURL }}">

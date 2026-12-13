@@ -32,13 +32,13 @@ After installing or updating, commit `go.mod` and `go.sum` so all builds use the
 
 ## Configuration
 
-By default, the home page lists posts in an archive and uses the unframed stylesheet. The following example uses `hugo.yaml`.
+By default, the home page lists posts in an archive and the theme uses `frame.css`. Set `params.show_frame` to `false` for `index.css`. Enabling `params.show_minimal` takes precedence over either setting. The following example uses `hugo.yaml`.
 
 ```yaml
 theme: github.com/niklasbuschmann/contrast-hugo
 params:
   excerpts: false       # true for post summaries on list pages
-  show_frame: false     # add a frame on wide screens
+  show_frame: true      # add a frame on wide screens
   show_minimal: false   # use the minimal header and footer
   date_format: "January 02, 2006"
 

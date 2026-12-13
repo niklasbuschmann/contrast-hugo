@@ -279,14 +279,14 @@ header.hero, .archive header {
   a {
     font-size: 1.2em;
     font-weight: bold;
-    text-decoration: none !important;
+    box-shadow: none;
   }
 
   input {
     width: 100%;
     background: inherit;
     font: inherit;
-    font-size: max(1em, 1rem);
+    font-size: max(1em, 16px);
     padding: 0 1em;
     border: none;
     border-radius: 6px;
