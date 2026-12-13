@@ -1,7 +1,11 @@
 {{- range . }}
+  {{- $id := cond (eq .Params.icon false) "" .Identifier }}
+  {{- $icon := index hugo.Data.contrast_aliases $id | default $id }}
   <a href="{{ .URL }}" aria-label="{{ .Name }}">
-    {{- with resources.Get (printf "contrast-icons/%s.svg" .Identifier) -}}
+    {{- with resources.Get (printf "contrast-icons/%s.svg" $id) -}}
       {{- .Content | safeHTML -}}
+    {{- else with index hugo.Data.contrast_icons $icon -}}
+      <svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" fill="none">{{ . | safeHTML }}</svg>
     {{- else -}}{{ .Name }}{{- end -}}
   </a>
 {{- end }}
