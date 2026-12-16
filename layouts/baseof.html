@@ -49,14 +49,12 @@
   </nav>
 </header>
 {{- $search := partialCached "search-index.html" site }}
-<dialog id="contrast-search" data-search-url="{{ $search.RelPermalink }}" aria-label="Search posts">
-  <main class="search">
-    <header>
-      {{ partial "magnify.html" (dict "size" "1.3em" "color" "#57f") }}
-      <input class="search" type="search" aria-label="Search posts" placeholder="Search" autofocus>
-    </header>
-    <div aria-label="Search results"></div>
-  </main>
+<dialog class="search" id="contrast-search" data-search-url="{{ $search.RelPermalink }}" aria-label="Search posts">
+  <header>
+    {{ partial "magnify.html" (dict "size" "1.3em" "color" "#57f") }}
+    <input type="search" aria-label="Search posts" placeholder="Search" autofocus>
+  </header>
+  <main aria-label="Search results"></main>
 </dialog>
 
 {{ block "main" . }}{{ end }}
